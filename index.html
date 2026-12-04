@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly - Weather Forecast</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="index.css">
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <span>Weatherly</span>
+        </div>
+
+        <div class="location-box">
+            <i class="fa-solid fa-location-dot"></i>
+            <input type="text" id="cityInput" placeholder="Search city...">
+            <button id="searchBtn" aria-label="Search city">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <div class="top-actions">
+            <button id="locationBtn" title="Use my location">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+            <button id="refreshBtn" title="Refresh weather">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+
+        <div class="mobile-brand">
+            <i class="fa-solid fa-cloud-sun"></i>
+            Weatherly
+        </div>
+
+        <p class="sidebar-heading">FORECASTS</p>
+
+        <a href="#today" class="sidebar-link active" data-page="today">
+            <i class="fa-solid fa-cloud"></i>
+            <span>Today</span>
+        </a>
+
+        <a href="#hourly" class="sidebar-link" data-page="hourly">
+            <i class="fa-regular fa-clock"></i>
+            <span>Hourly</span>
+        </a>
+
+        <a href="#ten-day" class="sidebar-link" data-page="ten-day">
+            <i class="fa-regular fa-calendar-days"></i>
+            <span>10 Day</span>
+        </a>
+
+        <a href="#monthly" class="sidebar-link" data-page="monthly">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Monthly</span>
+        </a>
+
+        <a href="#allergy" class="sidebar-link" data-page="allergy">
+            <i class="fa-solid fa-spa"></i>
+            <span>Allergy Tracker</span>
+        </a>
+
+        <a href="#air-quality" class="sidebar-link" data-page="air-quality">
+            <i class="fa-solid fa-braille"></i>
+            <span>Air Quality Index</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-heading">RADAR & MAPS</p>
+
+        <a href="#radar" class="sidebar-link" data-page="radar">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Radar</span>
+        </a>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <span>Weather information<br>powered by Open-Meteo</span>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div id="loading" class="loading">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            <p>Loading weather information...</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <div id="weatherContent"></div>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

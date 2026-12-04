@@ -1,0 +1,587 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f8fa;
+    color: #252525;
+}
+
+/* TOP NAVBAR */
+
+.topbar {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #e5e5e5;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2763c7;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand i {
+    font-size: 30px;
+}
+
+.location-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f1f3f6;
+    padding: 10px 15px;
+    border-radius: 25px;
+    width: 330px;
+}
+
+.location-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+}
+
+.location-box button,
+.top-actions button {
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    font-size: 17px;
+    color: #333;
+}
+
+.top-actions {
+    display: flex;
+    gap: 22px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 205px;
+    height: calc(100vh - 75px);
+    background: white;
+    position: fixed;
+    top: 75px;
+    left: 0;
+    padding: 25px 10px;
+    border-right: 1px solid #e5e5e5;
+    overflow-y: auto;
+    z-index: 900;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.sidebar-heading {
+    font-size: 12px;
+    color: #777;
+    margin: 12px 10px 14px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 10px;
+    margin-bottom: 4px;
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.sidebar-link i {
+    width: 19px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.sidebar-link:hover {
+    background: #edf3ff;
+    color: #2763c7;
+}
+
+.sidebar-link.active {
+    background: #3c67c8;
+    color: white;
+    font-weight: bold;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: #e5e5e5;
+    margin: 20px 5px;
+}
+
+.sidebar-footer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #999;
+    font-size: 10px;
+    margin: 45px 8px 10px;
+}
+
+/* MAIN */
+
+.main-content {
+    margin-left: 205px;
+    padding: 105px 35px 40px;
+    min-height: 100vh;
+}
+
+.loading {
+    text-align: center;
+    padding: 100px 10px;
+    color: #3265c5;
+    font-size: 18px;
+}
+
+.loading i {
+    font-size: 35px;
+}
+
+.loading p {
+    margin-top: 15px;
+}
+
+.error-message {
+    color: #b42318;
+    margin-bottom: 15px;
+}
+
+/* PAGE HEADINGS */
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* WEATHER CARDS */
+
+.weather-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.weather-card h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.weather-hero {
+    background: linear-gradient(120deg, #77717f, #aaa3ad);
+    color: white;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 22px;
+}
+
+.temperature {
+    font-size: 90px;
+    font-weight: bold;
+}
+
+.weather-condition {
+    text-align: center;
+    font-size: 20px;
+}
+
+.weather-condition i {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.feels-like {
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* GRID */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 0.9fr);
+    gap: 22px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 25px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 5px;
+    border-bottom: 1px solid #eee;
+    gap: 10px;
+}
+
+.detail-label {
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-value {
+    font-weight: bold;
+    text-align: right;
+}
+
+/* AIR QUALITY */
+
+.aqi-circle {
+    width: 100px;
+    height: 100px;
+    border: 6px solid #e7eeee;
+    border-bottom-color: #15b982;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 10px auto;
+}
+
+.aqi-good {
+    color: #159b68;
+}
+
+.aqi-moderate {
+    color: #d79b21;
+}
+
+.aqi-status {
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.small-text {
+    text-align: center;
+    color: #888;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+/* FORECAST */
+
+.forecast-row {
+    display: grid;
+    grid-template-columns: 75px 45px minmax(100px, 1fr) 70px minmax(80px, 1fr) 65px;
+    gap: 12px;
+    align-items: center;
+    padding: 17px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.forecast-row:hover,
+.hour-row:hover {
+    background: #f2f4f7;
+}
+
+.forecast-icon {
+    font-size: 25px;
+    color: #8799a9;
+}
+
+.temperature-bar {
+    height: 8px;
+    border-radius: 20px;
+    background: #e9e9e9;
+    overflow: hidden;
+}
+
+.temperature-bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(to right, #e8b339, #e65c27);
+    border-radius: 20px;
+}
+
+.muted {
+    color: #888;
+    font-size: 13px;
+}
+
+/* HOURLY */
+
+.hour-row {
+    display: grid;
+    grid-template-columns: 75px 55px 35px 1fr 75px 85px;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.hour-details {
+    background: #f2f3f5;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 10px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* MONTHLY AND ALLERGY */
+
+.month-grid,
+.allergy-grid,
+.pollutant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.month-card,
+.allergy-card,
+.pollutant-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.month-card i,
+.allergy-card i {
+    font-size: 30px;
+    color: #3871cb;
+    margin-bottom: 15px;
+}
+
+.month-card h3,
+.allergy-card h3 {
+    margin-bottom: 12px;
+}
+
+.pollutant-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.pollutant-number {
+    width: 55px;
+    height: 55px;
+    border: 4px solid #16b981;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* RADAR */
+
+#radarMap {
+    width: 100%;
+    height: 500px;
+    border-radius: 14px;
+    z-index: 1;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    background: #3468c7;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #194caa;
+}
+
+.section-title {
+    margin: 25px 0 15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .month-grid,
+    .allergy-grid,
+    .pollutant-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 100px 20px 30px;
+    }
+}
+
+@media(max-width: 600px) {
+    .topbar {
+        padding: 0 12px;
+        height: 65px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .brand i {
+        font-size: 22px;
+    }
+
+    .location-box {
+        width: 45%;
+        padding: 9px;
+    }
+
+    .top-actions {
+        gap: 10px;
+    }
+
+    .sidebar {
+        width: 65px;
+        top: 65px;
+        height: calc(100vh - 65px);
+        padding: 15px 6px;
+    }
+
+    .sidebar-heading,
+    .sidebar-link span,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .mobile-brand {
+        display: block;
+        text-align: center;
+        font-size: 20px;
+        color: #2763c7;
+        margin-bottom: 25px;
+    }
+
+    .mobile-brand i {
+        display: block;
+    }
+
+    .sidebar-link {
+        justify-content: center;
+        padding: 15px 5px;
+    }
+
+    .sidebar-link i {
+        font-size: 18px;
+    }
+
+    .main-content {
+        margin-left: 65px;
+        padding: 90px 12px 25px;
+    }
+
+    .temperature {
+        font-size: 60px;
+    }
+
+    .weather-hero {
+        padding: 18px;
+        min-height: 190px;
+    }
+
+    .weather-condition {
+        font-size: 15px;
+    }
+
+    .weather-condition i {
+        font-size: 40px;
+    }
+
+    .details-grid,
+    .month-grid,
+    .allergy-grid,
+    .pollutant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast-row {
+        grid-template-columns: 48px 30px 1fr 40px;
+        gap: 5px;
+        font-size: 11px;
+    }
+
+    .forecast-row .temperature-bar,
+    .forecast-row .wind-value {
+        display: none;
+    }
+
+    .hour-row {
+        grid-template-columns: 48px 40px 25px 1fr;
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .hour-row .extra-value {
+        display: none;
+    }
+
+    .hour-details {
+        grid-template-columns: repeat(2, 1fr);
+        font-size: 12px;
+    }
+
+    #radarMap {
+        height: 380px;
+    }
+
+    .weather-card {
+        padding: 15px;
+    }
+
+    .page-heading h1 {
+        font-size: 22px;
+    }
+}
